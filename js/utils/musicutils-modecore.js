@@ -484,14 +484,14 @@ var modeMapper = (key, mode) => {
                     key = "e";
                     break;
                 case "a" + SHARP:
-                    key = "b";
+                    key = "f" + SHARP;
                     break;
                 case "d" + FLAT:
                     key = "g" + FLAT;
                     mode = "minor";
                     break;
                 case "e" + FLAT:
-                    key = "e" + FLAT;
+                    key = "a" + FLAT;
                     mode = "minor";
                     break;
                 case "g" + FLAT:
@@ -529,7 +529,7 @@ var modeMapper = (key, mode) => {
                     key = "e";
                     break;
                 case "b":
-                    key = "b";
+                    key = "f" + SHARP;
                     break;
                 case "c" + SHARP:
                     key = "g" + SHARP;
@@ -538,7 +538,7 @@ var modeMapper = (key, mode) => {
                     key = "a" + SHARP;
                     break;
                 case "f" + SHARP:
-                    key = "b";
+                    key = "c" + SHARP;
                     break;
                 case "g" + SHARP:
                     key = "c";
@@ -617,11 +617,11 @@ var modeMapper = (key, mode) => {
                     mode = "minor";
                     break;
                 case "g" + FLAT:
-                    key = "e" + FLAT;
+                    key = "a" + FLAT;
                     mode = "minor";
                     break;
                 case "a" + FLAT:
-                    key = "e" + FLAT;
+                    key = "b" + FLAT;
                     mode = "minor";
                     break;
                 case "b" + FLAT:

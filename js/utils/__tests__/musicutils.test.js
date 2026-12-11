@@ -1710,6 +1710,18 @@ describe("modeMapper", () => {
     ])("should map %s %s to its parent key %j", (key, mode, expected) => {
         expect(modeMapper(key, mode)).toEqual(expected);
     });
+
+    // Each mode maps to a key with the same key signature.
+    it.each([
+        ["A♯", "phrygian", ["f♯", "major"]],
+        ["E♭", "phrygian", ["a♭", "minor"]],
+        ["B", "lydian", ["f♯", "major"]],
+        ["F♯", "lydian", ["c♯", "major"]],
+        ["G♭", "mixolydian", ["a♭", "minor"]],
+        ["A♭", "mixolydian", ["b♭", "minor"]]
+    ])("should map %s %s to the key with the same signature %j", (key, mode, expected) => {
+        expect(modeMapper(key, mode)).toEqual(expected);
+    });
 });
 
 describe("getSharpFlatPreference", () => {
