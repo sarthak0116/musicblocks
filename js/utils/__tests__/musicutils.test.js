@@ -1672,7 +1672,7 @@ describe("modeMapper", () => {
     it.each([
         ["C", "ionian", ["c", "major"]],
         ["D", "ionian", ["d", "major"]],
-        ["E♭", "dorian", ["e♭", "minor"]],
+        ["E♭", "dorian", ["b♭", "minor"]],
         ["B♭", "dorian", ["f", "minor"]],
         ["E♭", "locrian", ["d♭", "minor"]],
         ["B♭", "locrian", ["d♭", "minor"]],
@@ -1703,6 +1703,16 @@ describe("modeMapper", () => {
         expect(modeMapper(key, mode)).toEqual(expected);
     });
 
+    // Dorian on a flat root maps to the minor key a fifth above, which has the
+    // same key signature: D♭ dorian has 7 flats, E♭ dorian 5 and G♭ dorian 8.
+    it.each([
+        ["D♭", "dorian", ["a♭", "minor"]],
+        ["E♭", "dorian", ["b♭", "minor"]],
+        ["G♭", "dorian", ["d♭", "minor"]]
+    ])("should map %s %s to the key with the same signature %j", (key, mode, expected) => {
+        expect(modeMapper(key, mode)).toEqual(expected);
+    });
+
     it.each([
         ["D", "major pentatonic", ["d", "major"]],
         ["B", "minor pentatonic", ["b", "minor"]],
@@ -1720,6 +1730,10 @@ describe("getSharpFlatPreference", () => {
     it('should return "natural" for C major and keys not in sharp/flat preferences', () => {
         expect(getSharpFlatPreference("C")).toBe("natural");
         expect(getSharpFlatPreference("Am")).toBe("natural");
+    });
+
+    it("should treat G♭ dorian, which has 8 flats, as a flat key", () => {
+        expect(getSharpFlatPreference("G♭ dorian")).toBe("flat");
     });
 
     it.each([
@@ -4960,7 +4974,7 @@ describe("modeMapper branch coverage", () => {
         ["C", "ionian", ["c", "major"]],
         ["C", "dorian", ["b" + FLAT, "major"]],
         ["F", "dorian", ["c", "minor"]],
-        ["D" + FLAT, "dorian", ["e" + FLAT, "minor"]],
+        ["D" + FLAT, "dorian", ["a" + FLAT, "minor"]],
         ["C", "phrygian", ["a" + FLAT, "major"]],
         ["G", "phrygian", ["c", "minor"]],
         ["D" + FLAT, "phrygian", ["g" + FLAT, "minor"]],
